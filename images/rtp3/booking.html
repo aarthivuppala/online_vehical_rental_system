@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Booking</title>
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: linear-gradient(to right, #1a223a, #18a8d8); padding: 20px; }
+    form { max-width: 600px; margin: auto; background: white; padding: 25px; border-radius: 15px; }
+    label { display: block; margin-top: 15px; font-weight: 600; }
+    input, select { width: 100%; padding: 10px; margin-top: 5px; border-radius: 8px; border: 1px solid #ccc; }
+    .amount { margin-top: 15px; font-weight: bold; }
+    .upi-section { background: #f8f9fa; margin-top: 20px; padding: 15px; border-radius: 10px; text-align: center; }
+    .upi-section img { width: 150px; }
+    button { margin-top: 20px; background: #28a745; color: white; padding: 12px; border: none; border-radius: 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<h1 style="text-align:center; color:white;">Confirm Booking</h1>
+
+<form id="bookingForm" action="book.php" method="POST">
+  <input type="hidden" name="vehicle_id" id="vehicle_id">
+  <input type="hidden" name="type" id="type">
+  <input type="hidden" name="amount" id="amountInput">
+
+  <label>Name</label><input type="text" name="name" required>
+  <label>Age</label><input type="number" name="age" required>
+  <label>Address</label><input type="text" name="address" required>
+  <label>Aadhaar</label><input type="text" name="aadhaar" required>
+  <label>Email</label><input type="email" name="email" required>
+  <label>Phone</label><input type="text" name="phone" required>
+  <label>Pickup</label><input type="text" name="pickup" required>
+  <label>Dropoff</label><input type="text" name="dropoff" required>
+  <label>From Date</label><input type="date" name="from_date" id="fromDate" required>
+  <label>To Date</label><input type="date" name="to_date" id="toDate" required>
+  <label>Driver</label>
+  <select name="driver" id="driver">
+    <option value="no">No</option>
+    <option value="yes">Yes</option>
+  </select>
+
+  <div class="amount" id="amount">Total Amount: ₹0</div>
+
+  <div class="upi-section">
+    <p><strong>Scan to Pay:</strong></p>
+    <img src="https://th.bing.com/th/id/OIP.6t1ftMXoZoGi4JliXQrUJQHaHa" alt="UPI QR">
+    <p>Or pay to 8074675219</p>
+    <label>Enter Payment ID</label>
+    <input type="text" name="payment_id" required>
+  </div>
+
+  <button type="submit">Confirm Booking</button>
+</form>
+
+<script>
+const vehicle = JSON.parse(localStorage.getItem('selectedVehicle'));
+if (vehicle) {
+  document.getElementById('vehicle_id').value = vehicle.id;
+  document.getElementById('type').value = vehicle.type;
+}
+
+function calculateAmount() {
+  const from = new Date(document.getElementById('fromDate').value);
+  const to = new Date(document.getElementById('toDate').value);
+  const days = (to - from) / (1000 * 3600 * 24) + 1;
+
+  if (isNaN(days) || days < 1 || !vehicle) {
+    document.getElementById('amount').innerText = "Total Amount: ₹0";
+    document.getElementById('amountInput').value = 0;
+    return;
+  }
+
+  const base = days * vehicle.price;
+  const driver = document.getElementById('driver').value === 'yes' ? 500 * days : 0;
+  const total = base + driver;
+
+  document.getElementById('amount').innerText = `Total Amount: ₹${total}`;
+  document.getElementById('amountInput').value = total;
+}
+
+document.getElementById('fromDate').addEventListener('change', calculateAmount);
+document.getElementById('toDate').addEventListener('change', calculateAmount);
+document.getElementById('driver').addEventListener('change', calculateAmount);
+</script>
+
+</body>
+</html>
