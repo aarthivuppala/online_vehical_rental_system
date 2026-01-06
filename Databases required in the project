@@ -1,0 +1,104 @@
+Databases requried to be maintained in the Xampp server
+
+#bookings table
+CREATE TABLE bookings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    vehicle_id INT NOT NULL,
+    type ENUM('car', 'bike', 'eco') NOT NULL,  -- Vehicle type (car, bike, eco)
+    status ENUM('pending', 'booked', 'returned', 'cancelled') DEFAULT 'pending',  -- Status of booking
+    from_date DATE NOT NULL,  -- Start date of booking
+    to_date DATE NOT NULL,  -- End date of booking
+    pickup VARCHAR(255) NOT NULL,  -- Pickup location
+    dropoff VARCHAR(255) NOT NULL,  -- Dropoff location
+    driver ENUM('yes', 'no') NOT NULL,  -- Driver option
+    total_amount DECIMAL(10, 2) NOT NULL,  -- Total amount for the booking
+    payment_id VARCHAR(100),  -- Payment ID for the transaction
+    transaction_number VARCHAR(100),  -- Transaction number
+    email VARCHAR(100) NOT NULL,  -- User's email address
+    phone VARCHAR(15) NOT NULL,  -- User's phone number
+    aadhaar VARCHAR(12) NOT NULL,  -- User's Aadhaar number
+    address VARCHAR(255) NOT NULL,  -- User's address
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,  -- Booking creation timestamp
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP  -- Timestamp for last update
+);
+
+
+#cars table
+INSERT INTO cars (name, model, seats, fuel, price, image)
+VALUES ('Honda City', 'VX', 5, 'Petrol', 3800, 'honda_city.jpg');
+
+INSERT INTO cars (name, model, seats, fuel, price, image)
+VALUES ('Ford EcoSport', 'Titanium', 5, 'Diesel', 4000, 'ecosport.jpg');
+
+INSERT INTO cars (name, model, seats, fuel, price, image)
+VALUES ('Kia Seltos', 'HTX', 5, 'Petrol', 4200, 'seltos.jpg');
+
+INSERT INTO cars (name, model, seats, fuel, price, image)
+VALUES ('Mahindra XUV500', 'W11', 7, 'Diesel', 5500, 'xuv500.jpg');
+
+INSERT INTO cars (name, model, seats, fuel, price, image)
+VALUES ('Tata Nexon', 'XZ+', 5, 'Petrol', 3500, 'nexon.jpg');
+
+INSERT INTO cars (name, model, seats, fuel, price, image)
+VALUES ('Mercedes-Benz C-Class', 'C220d', 5, 'Diesel', 9000, 'c_class.jpg');
+
+INSERT INTO cars (name, model, seats, fuel, price, image)
+VALUES ('Jeep Compass', 'Limited', 5, 'Diesel', 6000, 'compass.jpg');
+
+INSERT INTO cars (name, model, seats, fuel, price, image)
+VALUES ('Renault Duster', 'RXZ', 5, 'Petrol', 3700, 'duster.jpg');
+
+INSERT INTO cars (name, model, seats, fuel, price, image)
+VALUES ('Volkswagen Polo', 'Highline Plus', 5, 'Petrol', 2800, 'polo.jpg');
+
+INSERT INTO cars (name, model, seats, fuel, price, image)
+VALUES ('Skoda Octavia', 'Style', 5, 'Diesel', 7200, 'octavia.jpg');
+
+
+
+#bikes table
+INSERT INTO bikes (name, model, type, price, image)
+VALUES ('Royal Enfield', 'Classic 350', 'Cruiser', 1600, 'classic350.jpg');
+
+INSERT INTO bikes (name, model, type, price, image)
+VALUES ('Bajaj', 'Pulsar NS200', 'Naked', 1400, 'ns200.jpg');
+
+INSERT INTO bikes (name, model, type, price, image)
+VALUES ('TVS', 'Apache RTR 200 4V', 'Naked', 1300, 'apache200.jpg');
+
+INSERT INTO bikes (name, model, type, price, image)
+VALUES ('Kawasaki', 'Ninja 300', 'Sport', 2500, 'ninja300.jpg');
+
+INSERT INTO bikes (name, model, type, price, image)
+VALUES ('BMW', 'G 310 R', 'Naked', 3000, 'bmw_g310r.jpg');
+
+INSERT INTO bikes (name, model, type, price, image)
+VALUES ('Yamaha', 'FZ-S FI', 'Commuter', 1200, 'fzsfi.jpg');
+
+INSERT INTO bikes (name, model, type, price, image)
+VALUES ('Honda', 'Hornet 2.0', 'Naked', 1400, 'hornet2.jpg');
+
+INSERT INTO bikes (name, model, type, price, image)
+VALUES ('Royal Enfield', 'Himalayan', 'Adventure', 2200, 'himalayan.jpg');
+
+INSERT INTO bikes (name, model, type, price, image)
+VALUES ('Hero', 'Xtreme 160R', 'Commuter', 1100, 'xtreme160r.jpg');
+
+INSERT INTO bikes (name, model, type, price, image)
+VALUES ('Bajaj', 'Avenger Cruise 220', 'Cruiser', 1700, 'avenger220.jpg');
+
+
+#eco-friendly vehicles table
+INSERT INTO eco_vehicles (name, model, seats, fuel, price, image, type) 
+VALUES 
+('Ather 450X', '2023', 2, 'Electric', 1000.00, 'ather_450x.jpg', 'eco'),
+('Ola S1 Pro', '2023', 2, 'Electric', 950.00, 'ola_s1_pro.jpg', 'eco'),
+('Revolt RV400', '2022', 2, 'Electric', 1200.00, 'revolt_rv400.jpg', 'eco'),
+('TVS iQube', '2023', 2, 'Electric', 900.00, 'tvs_iqube.jpg', 'eco'),
+('Bajaj Chetak', '2022', 2, 'Electric', 1000.00, 'bajaj_chetak.jpg', 'eco'),
+('Hero Electric Photon', '2021', 2, 'Electric', 850.00, 'hero_photon.jpg', 'eco'),
+('Simple One', '2023', 2, 'Electric', 1100.00, 'simple_one.jpg', 'eco'),
+('PURE EV EPluto 7G', '2022', 2, 'Electric', 800.00, 'epluto_7g.jpg', 'eco'),
+('Bounce Infinity E1', '2023', 2, 'Electric', 850.00, 'bounce_e1.jpg', 'eco'),
+('Ampere Magnus EX', '2022', 2, 'Electric', 750.00, 'ampere_magnus.jpg', 'eco');
